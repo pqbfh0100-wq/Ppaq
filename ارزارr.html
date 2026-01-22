@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protected System - DARK HACKER</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body {
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+            background: #050505; overflow: hidden; position: relative;
+        }
+        canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .container {
+            position: relative; width: 850px; height: 500px; background: rgba(10, 10, 10, 0.85);
+            border-radius: 20px; display: flex; overflow: hidden; z-index: 1;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 1); backdrop-filter: blur(10px);
+        }
+        .border-animation { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: 20px; }
+        .border-animation::before {
+            content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+            width: 150%; height: 150%; background-image: conic-gradient(transparent, #ff0000, #550000, transparent 30%);
+            animation: rotate 4s linear infinite;
+        }
+        @keyframes rotate { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+        .inner-content { position: absolute; inset: 3px; background: #0a0a0a; border-radius: 18px; display: flex; overflow: hidden; }
+        .form-box {
+            position: absolute; top: 0; width: 50%; height: 100%; display: flex;
+            flex-direction: column; justify-content: center; padding: 0 40px;
+            transition: .6s ease-in-out; background: #0a0a0a; z-index: 5;
+        }
+        .form-box.login { left: 0; }
+        .form-box.register { left: 100%; opacity: 0; }
+        .container.active .form-box.login { left: -50%; opacity: 0; }
+        .container.active .form-box.register { left: 50%; opacity: 1; }
+        h2 { font-size: 32px; color: #fff; margin-bottom: 20px; text-align: center; text-shadow: 0 0 10px #ff0000; }
+        .input-group {
+            position: relative; margin: 15px 0; background: #151515; border-radius: 12px;
+            padding: 5px 15px; display: flex; align-items: center; border: 1px solid #333;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .input-group:focus-within { transform: scale(1.1); border-color: #ff0000; box-shadow: 0 0 20px rgba(255,0,0,0.2); z-index: 10; }
+        .input-group i { color: #555; font-size: 20px; transition: 0.3s; }
+        .input-group:focus-within i { color: #ff0000; font-size: 24px; }
+        .input-group input { background: transparent; border: none; outline: none; color: #fff; padding: 12px; width: 100%; font-size: 16px; }
+        .input-group:focus-within input { font-size: 18px; font-weight: 600; }
+        .btn {
+            width: 100%; height: 50px; background: linear-gradient(90deg, #ff0000, #550000);
+            border: none; border-radius: 12px; cursor: pointer; font-size: 18px; color: #fff;
+            font-weight: 600; margin-top: 20px; transition: 0.3s;
+        }
+        .btn:hover { box-shadow: 0 0 20px #ff0000; letter-spacing: 1px; }
+        .copyright {
+            position: absolute; bottom: 15px; width: 100%; text-align: center;
+            color: rgba(255,255,255,0.4); font-size: 12px; z-index: 20;
+        }
+        .copyright a { color: #ff0000; text-decoration: none; font-weight: bold; }
+        .toggle-panel {
+            position: absolute; width: 50%; height: 100%; display: flex;
+            flex-direction: column; justify-content: center; align-items: center;
+            color: #fff; padding: 0 40px; text-align: center; transition: .6s ease-in-out;
+            z-index: 10; background: rgba(255, 0, 0, 0.05); backdrop-filter: blur(15px);
+        }
+        .toggle-left { right: 0; }
+        .toggle-right { left: -50%; opacity: 0; }
+        .container.active .toggle-left { transform: translateX(100%); opacity: 0; }
+        .container.active .toggle-right { left: 0; opacity: 1; }
+        #error-screen {
+            display: none; position: fixed; inset: 0; background: black; color: red;
+            z-index: 10000; justify-content: center; align-items: center;
+            flex-direction: column; font-family: monospace; text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="error-screen"><h1>CODE TAMPERED DETECTED</h1><p>This code is protected by 𝑫𝑨𝑹𝑲 𝑯𝑨𝑪𝑲𝑬𝑹</p></div>
+    <canvas id="bgCanvas"></canvas>
+    <div class="container" id="mainContainer">
+        <div class="border-animation"></div>
+        <div class="inner-content">
+            <div class="form-box login">
+                <h2>Login</h2>
+                <form onsubmit="return false;">
+                    <div class="input-group"><i class='bx bxs-user'></i><input type="text" placeholder="Username"></div>
+                    <div class="input-group"><i class='bx bxs-lock-alt'></i><input type="password" placeholder="Password"></div>
+                    <button class="btn">Access</button>
+                </form>
+                <div class="copyright">Developed by <a href="https://t.me/IRX_J" id="devLink">𝑫𝑨𝑹𝑲 𝑯𝑨𝑪𝑲𝑬𝑹</a></div>
+            </div>
+            <div class="form-box register">
+                <h2>Register</h2>
+                <form onsubmit="return false;">
+                    <div class="input-group"><i class='bx bxs-user'></i><input type="text" placeholder="Full Name"></div>
+                    <div class="input-group"><i class='bx bxs-envelope'></i><input type="email" placeholder="Email"></div>
+                    <button class="btn">Join Now</button>
+                </form>
+                <div class="copyright">Follow: <a href="https://t.me/IRX_J">@IRX_J</a></div>
+            </div>
+            <div class="toggle-panel toggle-left">
+                <h2>SYSTEM LOGIN</h2>
+                <p>Welcome to the encrypted portal.</p>
+                <button class="btn" id="signupLink" style="width: 150px;">Sign Up</button>
+            </div>
+            <div class="toggle-panel toggle-right">
+                <h2>NEW ACCOUNT</h2>
+                <p>Start your encrypted journey here.</p>
+                <button class="btn" id="loginLink" style="width: 150px;">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- كود الجافا سكربت المشفر (المحمي) -->
+    <script>
+        function _0x158c(){const _0x507742=['mJy1ndKXAev5swC','mtu2nJv1A3Lzueq','mtK3odvst3rvAW','ndm0mMDuA0rSB3O','nZC0nZy5Awz5sq','mtaYntrSswP3rG','nZu3ntm4ne9tBeG','otu2mJKWngz5swG','ntz0mtiYmuPxAKG','ote1mdK0C0v5Eq','ntq4mJC3nfjKBe8','mtq4ntG2swv6AW','mtG4otG0CuvvBeS','mtG5mta1v1H1swu','ndm3mdeXnfP1tLG','ntC0ntnLwwr2quG','odmXnty2mKLRAuq','nZqXmZm1nML6reW','ntq5mJKYnfvpE0C','mda2mJrts2L3sq','ntC5mdK1Cuj5Eq','ntaYmJW0wwP5EeS','odqWnta5D2v6AeS','ntu0nJuXneHtqeu','mtm4nJy3mKrPAG','mtm3ntG2swPyEKG','nZqXndK1mwvPAwO','ntmZmdG5ovH5swe','mtK1mJrLwwTzEq','ntm2nZmXmvD5vK8','ndu5otmZovLrtNG','nZq5mtCYmvfJz1C','mtC1mtq4r1Lvsq','mtmXmZK3mvj3se8','mtu2odC0muPyEq','mtCYnZm1ovv2sLG','mte3mta3uvH5AwS','nta0nZC5ngPzqG','mZm2ndC2rxbLDKW','ntaXnJz6swL4tKG','mZa1nti4svHzDeK','mJa5nti0ovL5C1u','ntuYntG3mKvtqvK','mZe3nZe4sfL5uLG','mZq1mdaWovPvAuS','mZC3ndG2ovHtAeS','nta3mZu4swT5AW','otC4nJu4ngvPBKG','ndC0mJG0mgvPswu','mtq3nZKWmK9tAKW','mtuXmZy1nwn0Be8','otaZndK3nuv5reW','ndqYndG4C2H5swO','mtu3ntm3mu9vquK','mtGZntC2swr5seK','otm3ntK0ofL6reW','mZa5mZi5uvv5suS','mZK3mde2wvL6reW','nZi4ntG2nMP3AW','mZCXmJW0nMP3AW','mZCYmtq4wwP5Eq','ntmYotCYmvL0reW','ndCXnJm4mwvtqvG','nZC4mZi4nfvpz1G','mtCYnty0mvPxquS','mtK2mtC1mwf5quS','mtC5ntGWmvD4Ee8','ntK0nZm3nvvxAuW','nta0mtG2mw9tr0u','mZK3mZK4sfLzreS','nZe0nJm3mwv1se8','ntK2mJC3reH5quK','mJC4nZuXngT0Ee8','mJK4nJe5nwD6quK','mJu2ndG2swv5AW','nZK0mJy5muH0BeO','ntq3mda1swP6reW','mtu3otm3mwnjqvK','mtiXmJCYnwztrG','otaXnty2rePrrLG','otGZmtGYnvv4AW','mZm1mZu0mfLpD1S','otK1nZy3mvj0rve','mtuYmtm4Dwn5Eq','mJKXotm2wwvzswS','nZK4mJm1nuvzEq','mtG1mZm2mwv0EeC','mZCXmJa2mvvyAuK','nZe4nJi1nMT0Be8','ntu3mJiZovfLsq','ntm1ndC2ovf5Eq','nta5ntCYsvL6BeO','nta4mdmWmvHzsq','mtuYntGWmwT0Eq','ntG5mZaYnuvzrKG','nZK2mdqYmvv6Eq','mtKYmZy0vKHzuG','ntCXmZK3mMLKqvS','mtG1mtCYmuDPAuS','ndqYndG3muD5sq','mtu4ntCXsvH1EeK','mZm0mJuXnuPzrKG','mteZnti0sfLzAwS','ndm2ndK3nwz5sq','mte4mJyXmwf6reW','ntqXndK3mwvxrLG','nZeYmdGZmvnLswK','nta4ndu3wwf0BeG','mte2ndO5sfL4D2W','otqXmJaZmwf6Eq','mteYnty3mvP4sq','ntK0nJC5swz5reW','mtu4nJK3mwX0EeK','mtK2ntC4mvn6Eq','ntC3mtKYmwP5BKG','mte2mtn5svL3Eq','ntu3ntCWmwz2EeK','mtKYnJu2swP0EeC','mZK0nZy4mKL0vve','mtyYntqYsvL1seK','ndG1ntO5nuPrsuu','ntCXndm5nwf1vG','ndK5ntG3mLP1BKG','ntq3mZq4swvrAK8','mZa2mdKXswvzsuS','mte5ndK3wwv0sq','nZa3mdGWmwP0reW','mtyZndq5nfPzEq','ntq3ndu3nfj0reG','ndKXmJy1svHzsq','ntaYmJK0svL5BeO','otaXmtK4mKrPquG','ndG3mZq1DwnzAuS','ntqYmtmYnwf0EeG','otm2mZm0mKrtrKG','ndu1mJW2nw9yBKW','ndK5mZe5nwn3vG','odmZmdC0nwbLAKW','ntC5mtq5neP5Eq','otaZndK1nwT0reG','ndm2nJyXnfH1swG','ntKXmZCZmwv0reW','mtG4otG4swv4AKG','mZq1ndG2ovf4reS','mtm1ntm2nMbtrKG','otG4mJa2nuH0sq','ndy2mZqZswP3quW','ntKXmtC2wvf5reS','mteYntiYwwHzAuS','nZm5ndG1muPrseW','ntC0ndG1neL6quS','mteZntKYwvP3D1S','mteYmtK2mvf4quS','ndKYmJW5nfH1uG','mZK4nJG4nMP1reK','mtC0nJm3reP5BKG','mtK0mda0mwn3suG','mtm1mtK3mKr3rG','ntKXntCYmwL0seG','mJeXmJqXrePrseG','nduYntC3nuTzEuS','ntC3ndKXnfHjDKG','nZCXnZqXsvHzEuG','mtu4otG3mvf3rG','ntG1mtG0wwL4D2u','ntm3ndO0mvvpAK8','mtC1ntq4svH6AW','mte5ndO3nwXzseS','mtyZmtK4swHzAuG','mZGXmJm2nvjtrG','mZm5nZm1ovv2D0C','ntm2nZy5mwL3vG','otK0nZKWmuP6reW','mte1mZa4svLpquK','mtq1nJy1swX0EeW','mZK0ndG4swvPDKu','ntu2mdmXrePrseS','mtq0ntmYnwT6rve','ndCZmZm0revrAwS','ntKYndKWmwvzDKW','mZq5ndG5mvHjAuW','ndK4nZmYmuT5AwO','mZC1ndm1svP1rG','mZu2mde4nwvzD1u','mZCXnJyYnwPzAKC','ntu0mZC0swvtseC','nZq2mdy0nMLtrLG','mtuYmtKYnwf1suK','mZC1mZu1r1L6suy','mZK1mdG3muvrAwG','mZm3mZm1nML6swO','mde1ntm4neL4BK8','mtq3ntu0nuD5sq','mtu2nZqYnfH1EeO','ndCZndG5nuvzsq','mZK2mZK2swv2suS','mtG0mJm3nwPyBKG','mZe4mJm1mwvzseG','ndm3mde0nfP1Eq','ndCZmdaXnuvzBKW','mtyXmda4swvzEq','mZa2mdCYswX0EeG','mtm2nJiYmvvxqvG','ndGXndC4nwT6AW','ntaYndCYnwHzreW','mZK0nJuXneHtqeu','otmYotC3mwn5reW','ndC0mJG0mgvPswu','mtq3nZKWmK9tAKW','mtuXmZy1nwn0Be8','otaZndK3nuv5reW','ndqYndG4C2H5swO','mtu3ntm3mu9vquK','mtGZntC2swr5seK','otm3ntK0ofL6reW','mZa5mZi5uvv5suS','mZK3mde2wvL6reW','nZi4ntG2nMP3AW','mZCXmJW0nMP3AW','mZCYmtq4wwP5Eq','ntmYotCYmvL0reW','ndCXnJm4mwvtqvG','nZC4mZi4nfvpz1G','mtCYnty0mvPxquS','mtK2mtC1mwf5quS','mtC5ntGWmvD4Ee8','ntK0nZm3nvvxAuW','nta0mtG2mw9tr0u','mZK3mZK4sfLzreS','nZe0nJm3mwv1se8','ntK2mJC3reH5quK','mJC4nZuXngT0Ee8','mJK4nJe5nwD6quK','mJu2ndG2swv5AW','nZK0mJy5muH0BeO','ntq3mda1swP6reW','mtu3otm3mwnjqvK','mtiXmJCYnwztrG','otaXnty2rePrrLG','otGZmtGYnvv4AW','mZm1mZu0mfLpD1S','otK1nZy3mvj0rve','mtuYmtm4Dwn5Eq','mJKXotm2wwvzswS','nZK4mJm1nuvzEq','mtG1mZm2mwv0EeC','mZCXmJa2mvvyAuK','nZe4nJi1nMT0Be8','ntu3mJiZovfLsq','ntm1ndC2ovf5Eq','nta5ntCYsvL6BeO','nta4mdmWmvHzsq','mtuYntGWmwT0Eq','ntG5mZaYnuvzrKG','nZK2mdqYmvv6Eq','mtKYmZy0vKHzuG','ntCXmZK3mMLKqvS','mtG1mtCYmuDPAuS','ndqYndG3muD5sq','mtu4ntCXsvH1EeK','mZm0mJuXnuPzrKG','mteZnti0sfLzAwS','ndm2ndK3nwz5sq','mte4mJyXmwf6reW','ntqXndK3mwvxrLG','nZeYmdGZmvnLswK','nta4ndu3wwf0BeG','mte2ndO5sfL4D2W','otqXmJaZmwf6Eq','mteYnty3mvP4sq','ntK0nJC5swz5reW','mtu4nJK3mwX0EeK','mtK2ntC4mvn6Eq','ntC3mtKYmwP5BKG','mte2mtn5svL3Eq','ntu3ntCWmwz2EeK','mtKYnJu2swP0EeC','mZK0nZy4mKL0vve','mtyYntqYsvL1seK','ndG1ntO5nuPrsuu','ntCXndm5nwf1vG','ndK5ntG3mLP1BKG','ntq3mZq4swvrAK8','mZa2mdKXswvzsuS','mte5ndK3wwv0sq','nZa3mdGWmwP0reW','mtyZndq5nfPzEq','ntq3ndu3nfj0reG','ndKXmJy1svHzsq','ntaYmJK0svL5BeO','otaXmtK4mKrPquG','ndG3mZq1DwnzAuS','ntqYmtmYnwf0EeG','otm2mZm0mKrtrKG','ndu1mJW2nw9yBKW','ndK5mZe5nwn3vG','odmZmdC0nwbLAKW','ntC5mtq5neP5Eq','otaZndK1nwT0reG','ndm2nJyXnfH1swG','ntKXmZCZmwv0reW','mtG4otG4swv4AKG','mZq1ndG2ovf4reS','mtm1ntm2nMbtrKG','otG4mJa2nuH0sq','ndy2mZqZswP3quW','ntKXmtC2wvf5reS','mteYntiYwwHzAuS','nZm5ndG1muPrseW','ntC0ndG1neL6quS','mteZntKYwvP3D1S','mteYmtK2mvf4quS','ndKYmJW5nfH1uG','mZK4nJG4nMP1reK','mtC0nJm3reP5BKG','mtK0mda0mwn3suG','mtm1mtK3mKr3rG','ntKXntCYmwL0seG','mJeXmJqXrePrseG','nduYntC3nuTzEuS','ntC3ndKXnfHjDKG','nZCXnZqXsvHzEuG','mtu4otG3mvf3rG','ntG1mtG0wwL4D2u','ntm3ndO0mvvpAK8','mtC1ntq4svH6AW','mte5ndO3nwXzseS','mtyZmtK4swHzAuG','mZGXmJm2nvjtrG','mZm5nZm1ovv2D0C','ntm2nZy5mwL3vG','otK0nZKWmuP6reW','mte1mZa4svLquK','mtq1nJy1swX0EeW','mZK0ndG4swvPDKu','ntu2mdmXrePrseS','mtq0ntmYnwT6rve','ndCZmZm0revrAwS','ntKYndKWmwvzDKW','mZq5ndG5mvHjAuW','ndK4nZmYmuT5AwO','mZC1ndm1svP1rG','mZu2mde4nwvzD1u','mZCXnJyYnwPzAKC','ntu0mZC0swvtseC','nZq2mdy0nMLtrLG','mtuYmtKYnwf1suK','mZC1mZu1r1L6suy','mZK1mdG3muvrAwG','mZm3mZm1nML6swO','mde1ntm4neL4BK8','mtq3ntu0nuD5sq','mtu2nZqYnfH1EeO','ndCZndG5nuvzsq','mZK2mZK2swv2suS','mtG0mJm3nwPyBKG','mZe4mJm1mwvzseG','ndm3mde0nfP1Eq','ndCZmdaXnuvzBKW','mtyXmda4swvzEq','mZa2mdCYswX0EeG','mtm2nJiYmvvxqvG','ndGXndC4nwT6AW','ntaYndCYnwHzreW'];_0x158c=function(){return _0x507742;};return _0x158c();}function _0x506c(_0x19cdb0,_0x3e8b12){_0x19cdb0=_0x19cdb0-(0x208e+0x15c1+-0x34a4);const _0x23682b=_0x158c();let _0x1fbd92=_0x23682b[_0x19cdb0];if(_0x506c['tkrohA']===undefined){var _0x1f9ed4=function(_0xeee7c1){const _0x1baea3='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x1816a4='',_0x4892bc='',_0x3575cc=_0x1816a4+_0x1f9ed4;for(let _0x1d611d=0x959*0x1+-0x388+-0x5d1,_0x39b27f,_0x3b8c1f,_0x1a3bc3=-0x15d*-0x19+0x1*-0x44f+-0x1dc6;_0x3b8c1f=_0xeee7c1['charAt'](_0x1a3bc3++);~_0x3b8c1f&&(_0x39b27f=_0x1d611d%(0xbb2+0x8*0x40b+0x73*-0x1a)?_0x39b27f*(0x217d+0x2*0x867+-0x31eb)+_0x3b8c1f:_0x3b8c1f,_0x1d611d++%(0x1a9e+0x1634+-0x30cc))?_0x1816a4+=_0x3575cc['split']('')[(_0x39b27f>>(-(0x5*-0x5c7+0x2*-0x464+0x25ad*0x1)*_0x1d611d&0x2a3+0x12b5+-0x1552))&(0x7*0x29c+-0x12b2+-0x3c*0x2)]:0x0){_0x3b8c1f=_0x1baea3['indexOf'](_0x3b8c1f);}for(let _0x4f4949=0x1868+0xf*0x10f+-0x2849;_0x4f4949<_0x1816a4['length'];_0x4f4949++){_0x4892bc+='%'+('00'+_0x1816a4['charCodeAt'](_0x4f4949)['toString'](0x2144+-0x165b*0x1+-0xad9*0x1))['slice'](-(0x2424+0x43b*-0x3+-0x1771*0x1));}return decodeURIComponent(_0x4892bc);};_0x506c['yGNDsP']=_0x1f9ed4;_0x19cdb0=arguments;_0x506c['tkrohA']=!![];}const _0x18e888=_0x158c()[0x1*-0xb22+0x7b5+0x36d],_0x5c98d6=_0x19cdb0[0x1908+-0x214a+0x842],_0x378f87=_0x1fbd92;if(!_0x5c98d6){const _0x1f95be=function(_0x355b27){this['lYwIps']=_0x355b27;this['QZcEsk']=[0x5a*-0x4f+0x264+0x1943,0x3a4+-0x25a3+0x21ff,0x81*0x1b+0x42f*0x1+-0x11c0*0x1];this['rVUKvB']=function(){return'newState';};this['GAnWof']='\x5cw+\x20*\x5c(\x5c)\x20*{\x5cw+\x20*';this['fUisky']='[\x27|\x22].+[\x27|\x22];?\x20*}';};_0x1f95be['prototype']['bXoXFv']=function(){const _0x1d7522=new RegExp(this['GAnWof']+this['fUisky']),_0x373652=_0x1d7522['test'](this['rVUKvB']['toString']())?--this['QZcEsk'][0x1e86+0x1878+-0x36fe]:--this['QZcEsk'][-0x435*-0x3+-0x2a9*-0x1+-0xf48];return this['KkYQnS'](_0x373652);};_0x1f95be['prototype']['KkYQnS']=function(_0x5c504a){if(!Boolean(~_0x5c504a))return _0x5c504a;return this['GgTAnz'](this['lYwIps']);};_0x1f95be['prototype']['GgTAnz']=function(_0x2d1748){for(let _0x4d2847=0x3*-0x966+0x175b+-0x1*0x4d7,_0x24422e=this['QZcEsk']['length'];_0x4d2847<_0x24422e;_0x4d2847++){this['QZcEsk']['push'](Math['round'](Math['random']()));_0x24422e=this['QZcEsk']['length'];}return _0x2d1748(this['QZcEsk'][0x21e8+-0x1c8b+-0x55d]);};new _0x1f95be(_0x506c)['bXoXFv']();_0x1fbd92=_0x506c['yGNDsP'](_0x1fbd92);_0x19cdb0[_0x378f87]=_0x1fbd92;}else{_0x1fbd92=_0x5c98d6;}return _0x1fbd92;}(function(_0x5b38d3,_0x5457a4){const _0x1ba05e=_0x506c,_0x3bb0f0=_0x506c,_0x235710=_0x506c,_0x1320c8=_0x506c,_0x2b380b=_0x5b38d3();while(!![]){try{const _0x27b127=-parseInt(_0x1ba05e(0x2f9,0x296,0x2b3,0x2a9,'v&Uk'))/(0x1f7*-0x1+0x1f2c+0x1d34*-0x1)*(-parseInt(_0x3bb0f0(0x23,-0x10b,'T9h%',-0x9,-0x9c))/(0x228b+0x163*-0x15+0x577*-0x1))+parseInt(_0x1ba05e(0x264,0x1ea,0x17c,0x215,'#6lc'))/(-0x1f95+-0x17c0+0x3758)*(parseInt(_0x235710(0x31f,0x224,0x290,0x286,'v&Uk'))/(-0x152*-0xf+0x1102*-0x1+0x12a))+-parseInt(_0x1ba05e(0x323,0x17f,0x285,0x215,'58PD'))/(0x162e+0x50f+-0x1b38)+-parseInt(_0x235710(0x31d,0x2a4,0x2b3,0x2e0,'#6lc'))/(-0x2*-0xc47+-0x181*-0xd+-0x2c1b)*(-parseInt(_0x1ba05e(0x25e,0x1b0,0x285,0x2a2,'I%x8'))/(0xc61+-0x1*-0x167b+-0x22d5))+parseInt(_0x1320c8(0x937,0x7d0,0x8f0,0x879,'I%x8'))/(-0x2427+0x524+-0x2*-0xf85)+parseInt(_0x3bb0f0(-0x21,-0xed,'v&Uk',-0x9,0x52))/(0xc*-0x30e+0x1*-0x247a+0x4931)+parseInt(_0x1320c8(0x91d,0x71b,0x8f0,0x818,'#6lc'))/(0x1*-0x2255+-0x5f*-0x57+-0x35*-0x1d);if(_0x27b127===_0x5457a4)break;else _0x2b380b['push'](_0x2b380b['shift']());}catch(_0x4226d7){_0x2b380b['push'](_0x2b380b['shift']());}}}(_0x158c,0x687d8+0x15636+-0x1*0x25b44));const canvas=document['getElementById']('bgCanvas'),ctx=canvas['getContext']('2d');let particles=[];function init(){const _0x359873=_0x506c,_0x369680=_0x506c,_0x1f5c66=_0x506c,_0x3138b5=_0x506c,_0x442654=_0x506c;canvas[_0x359873(0x273,0x1f7,0x285,0x2a2,'I%x8')]=window[_0x369680(0x310,0x203,0x2b3,0x261,'58PD')],canvas[_0x3138b5(0x309,0x270,0x2b3,0x25b,'*WIB')]=window[_0x3138b5(0x29a,0x232,0x285,0x235,'I%x8')];for(let _0x2f9540=-0x1382+0x313*0x8+-0x516;_0x2f9540<0x194d+0xf*0x16d+-0x2e06;_0x2f9540++){particles['push']({'x':Math['random']()*canvas[_0x359873(0x33b,0x296,0x2b3,0x2c0,'v&Uk')],'y':Math[_0x442654(0x2d1,0x352,0x34d,0x39a,'u8D$')]()*canvas[_0x1f5c66(0x2a0,0x235,0x285,0x257,'wlZw')],'vx':Math[_0x1f5c66(0x328,0x23d,0x2b3,0x27a,'#6lc')]()*(0x180b+0x150b+-0x2d14)-(-0x24ce+-0x2037+0x4506),'vy':Math[_0x3138b5(0x2ff,0x300,0x34d,0x317,'h@g*')]()*(0x21c8+0x62a+-0x27f0)-(-0x140a+-0x616+0x1a21)});}}function draw(){const _0x12f716=_0x506c,_0x1f346b=_0x506c,_0x1f2717=_0x506c,_0x247514=_0x506c,_0x41077e=_0x506c;ctx[_0x12f716(0x303,0x36c,0x34d,0x3a2,'7I0s')](0x1*-0x43e+-0x37a+0x7b8,0x1*0x133d+-0x21c*0x2+-0x1*0xf05,canvas[_0x12f716(0x298,0x256,0x2b3,0x22c,'u8D$')],canvas[_0x12f716(0x293,0x27d,0x2b3,0x273,'v&Uk')]),ctx[_0x12f716(0x27b,0x187,0x17c,0x20a,'C!dZ')]=_0x1f346b(0x342,0x221,0x2b3,0x29d,'v&Uk'),particles[_0x1f2717(0x2b0,0x1cb,0x17c,0x241,'T9h%')](_0x2c7138=>{const _0x5776d6=_0x1f2717,_0x1f4769=_0x1f2717,_0x29d95c=_0x12f716,_0x4f4948=_0x1f2717,_0x25eb71=_0x12f716;_0x2c7138['x']+=_0x2c7138['vx'],_0x2c7138['y']+=_0x2c7138['vy'];if(_0x2c7138['x']<-0x415*0x5+0x24*0xb+0x1301||_0x2c7138['x']>canvas[_0x5776d6(0x299,0x1d5,0x285,0x221,'wlZw')])_0x2c7138['vx']*=-(0xc81+0x1*-0x1338+-0x1fb8);if(_0x2c7138['y']<0x2*-0x3f5+0x463*0x1+0x387||_0x2c7138['y']>canvas[_0x1f4769(0x289,0x235,0x285,0x282,'wlZw')])_0x2c7138['vy']*=-(0x134d+-0x66c+-0xcd0);ctx[_0x5776d6(0x13,0x54,'T9h%',-0x9,0x10)](),ctx[_0x29d95c(0x28b,0x25c,0x2b3,0x22c,'I%x8')](_0x2c7138['x'],_0x2c7138['y'],-0x1b28+-0x140a+0x2f34,0x221d+0x1*0x258c+-0x47a9,Math['PI']*(-0x194d+-0x576*0x1+0x1ec5)),ctx[_0x4f4948(0x939,0x8b3,0x8f0,0x8f3,'*WIB')]();}),requestAnimationFrame(draw);}init(),draw();const container=document[_0x506c(0x2e0,0x205,0x2b3,0x283,'58PD')](_0x506c(0x287,0x269,0x2b3,0x28f,'I%x8')),signupLink=document[_0x506c(0x327,0x226,0x2b3,0x2d3,'7I0s')](_0x506c(0x334,0x297,0x2b3,0x2f7,'#6lc')),loginLink=document[_0x506c(0x315,0x22e,0x2b3,0x260,'v&Uk')](_0x506c(0x266,0x1eb,0x17c,0x217,'I%x8'));if(signupLink&&loginLink)signupLink[_0x506c(0x345,0x298,0x2b3,0x2f8,'58PD')]=()=>container['classList'][_0x506c(0x26b,0x1ec,0x17c,0x21d,'I%x8')](_0x506c(0x349,0x2c4,0x34d,0x30c,'h@g*')),loginLink[_0x506c(0x26c,0x1f0,0x17c,0x242,'I%x8')]=()=>container[_0x506c(0x2ee,0x334,0x34d,0x384,'#6lc')][_0x506c(0x281,0x19f,0x17c,0x206,'#6lc')](_0x506c(0x321,0x2c3,0x34d,0x2f2,'u8D$'));(function(){const _0x57f23b=_0x506c,_0x398a64=_0x506c,_0x5ea471=_0x506c,_0x1ba05e=_0x506c,_0x3bb0f0=_0x506c,_0x1320c8=_0x506c,_0x235710=_0x506c,_0x21703d={'eHbeU':_0x57f23b(0x27c,0x19a,0x17c,0x211,'C!dZ'),'dIIdE':_0x398a64(0x26e,0x1ee,0x17c,0x23a,'#6lc')};const _0x866cd9=_0x5ea471(0x272,0x205,0x2b3,0x28c,'wlZw'),_0x201538=_0x1ba05e(0x285,0x22e,0x2b3,0x270,'I%x8');const _0x468da9=setInterval(()=>{const _0x44ca23=_0x57f23b,_0x2e35f0=_0x3bb0f0,_0x381282=_0x3bb0f0,_0x409581=_0x3bb0f0,_0x582531=_0x3bb0f0,_0x4226d7=document[_0x44ca23(0x268,0x222,0x2b3,0x283,'I%x8')](_0x44ca23(0x28a,0x28a,0x34d,0x2e4,'C!dZ')),_0x3e1767=document[_0x44ca23(0x268,0x25a,0x2b3,0x22e,'I%x8')](_0x44ca23(0x291,0x261,0x2b3,0x27c,'58PD'));if(!_0x4226d7||_0x4226d7[_0x44ca23(0x2ed,0x194,0x17c,0x203,'#6lc')]!==_0x866cd9||_0x4226d7[_0x44ca23(0x306,0x247,0x2b3,0x272,'#6lc')](_0x2e35f0(0x3,0x71,'u8D$',-0x9,0x3b))!==_0x201538){if(_0x21703d[_0x409581(0x32b,0x271,0x2b3,0x269,'wlZw')]!==_0x21703d[_0x381282(0x32c,0x29a,0x2b3,0x2e9,'58PD')]){document[_0x409581(0x329,0x192,0x17c,0x212,'7I0s')][_0x409581(0x2ec,0x1ef,0x17c,0x223,'#6lc')]=_0x409581(0x319,0x239,0x2b3,0x240,'h@g*'),document[_0x582531(0x29b,0x192,0x17c,0x244,'#6lc')][_0x582531(0x27f,0x19c,0x17c,0x1f8,'h@g*')](_0x3e1767),_0x3e1767[_0x381282(0x272,0x26b,0x34d,0x29b,'I%x8')][_0x44ca23(0x336,0x231,0x2b3,0x203,'v&Uk')]=_0x409581(0x267,0x250,0x2b3,0x22d,'#6lc'),clearInterval(_0x468da9);throw new Error(_0x44ca23(0x33e,0x28b,0x2b3,0x2c0,'v&Uk'));}else{var _0x4d5674=function(){var _0x53f656=_0x44ca23,_0x1fbd91=_0x381282;if(_0x27b127)return _0x2b380b;else _0x27b127(_0x53f656(0x23a,0x35e,0x34d,0x35c,'*WIB'),'0');};}}},-0x20fb*-0x1+0x211*-0x1+-0x1932);window[_0x1ba05e(0x643,0x7a6,0x8f0,0x7d0,'*WIB')+'v'+_0x3bb0f0(0x4,-0x60,'C!dZ',-0x9,0x16)+_0x5ea471[_0x1ba05e(0x648,0x747,0x8f0,0x818,'#6lc')](_0x5ea471[_0x3bb0f0(-0x22,0xd2,'*WIB',-0x9,0x77)],_0x5ea471[_0x1ba05e(0x664,0x705,0x8f0,0x794,'v&Uk')]),_0x27b127=>{const _0x335165=_0x1ba05e,_0x44ca23=_0x1ba05e,_0x468da9=_0x1ba05e,_0x235710=_0x1320c8,_0x1320c8=_0x1ba05e,_0x3bb0f0=_0x1ba05e;if(_0x27b127[_0x335165(0x633,0x879,0x8f0,0x770,'v&Uk')+'y']&&(_0x27b127[_0x44ca23(0x948,0x861,0x8f0,0x8e8,'wlZw')]==='u'||_0x27b127[_0x44ca23(0x918,0x7f2,0x8f0,0x886,'7I0s')]==='s'||_0x27b127[_0x468da9(0x933,0x768,0x8f0,0x87d,'v&Uk')]==='i'||_0x27b127[_0x44ca23(0x911,0x759,0x8f0,0x80b,'u8D$')]==='j')){if(_0x27b127[_0x335165(0x633,0x76b,0x8f0,0x776,'C!dZ')+'y']){_0x27b127[_0x44ca23(0x930,0x826,0x8f0,0x86a,'I%x8')+_0x44ca23(0x63a,0x712,0x8f0,0x7da,'*WIB')+_0x44ca23(0x64a,0x7f8,0x8f0,0x8f0,'*WIB')+'t']();}}}),document[_0x5ea471[_0xba05e(0x65c,0x881,0x8f0,0x803,'C!dZ')]](_0x5ea471[_0x57f23b('wlZw',-0x50,0x117,0x1ae,0x10f)],_0x4226d7=>_0x4226d7[_0x57f23b('v&Uk',-0xa8,-0x14,-0x68,-0x57)+_0x398a64(0x334,0x356,'*WIB',0x306,0x395)+_0x57f23b('7I0s',-0x97,-0x14,-0x41,-0xd8)+'t']());}());
+    </script>
+</body>
+</html>
